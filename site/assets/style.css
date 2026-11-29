@@ -153,3 +153,14 @@ table.waiting .num, th.num { text-align: right; font-variant-numeric: tabular-nu
 dl.tried dt { font-family: var(--serif); font-size: 1.05rem; }
 
 .wrap-any { overflow-wrap: anywhere; }
+
+/* Claims page */
+.claim { border-top: 1px solid var(--line); margin-top: 2rem; }
+ul.evidence { list-style: none; padding: 0; margin: 1rem 0; }
+ul.evidence li { padding: 0.4rem 0; border-bottom: 1px solid var(--line); max-width: 44rem; }
+.ev { display: inline-block; min-width: 5.5rem; text-align: center; font-size: 0.85rem; font-weight: 600; border-radius: 999px; padding: 0.05rem 0.6rem; margin-right: 0.4rem; }
+.ev-yes { background: var(--ok-bg); color: var(--ok-ink); }
+.ev-no { background: var(--cond-bg); color: var(--cond-ink); }
+.ev-partly { background: var(--part-bg); color: var(--part-ink); }
+.ev-unknown { background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
+.ev-q { font-weight: 600; }

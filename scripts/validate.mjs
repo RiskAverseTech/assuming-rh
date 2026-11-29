@@ -2,7 +2,7 @@
 // Validate every theorem file: JSON Schema plus cross-field rules.
 // Usage: node scripts/validate.mjs [directory]
 import path from 'node:path';
-import { validateDir, loadProofStatus, ROOT, THEOREM_DIR } from './lib.mjs';
+import { validateDir, loadProofStatus, loadClaims, ROOT, THEOREM_DIR } from './lib.mjs';
 
 const dir = process.argv[2] ? path.resolve(process.argv[2]) : THEOREM_DIR;
 const { entries, problems, fileCount } = validateDir(dir);
@@ -19,6 +19,12 @@ if (dir === THEOREM_DIR) {
     }
   } catch (err) {
     metaErrors.push(`proof-status.yaml: ${err.message}`);
+  }
+  try {
+    const c = loadClaims();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(c.last_reviewed))) metaErrors.push('claims.yaml: last_reviewed must be YYYY-MM-DD');
+  } catch (err) {
+    metaErrors.push(err.message);
   }
 }
 

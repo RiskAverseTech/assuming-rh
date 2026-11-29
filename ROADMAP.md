@@ -12,6 +12,8 @@ A running list. Items move up as they get done. New ideas are added at the botto
 - **Help check page.** A ranked list of the entries most worth a human check (where a second, independent AI reading of the paper disagreed with ours), a report form for people who check an entry, and the second reading published as data.
 - **Software caveats page.** Where PARI/GP, SageMath and Magma assume GRH, and why the announced proof does not remove that for class groups.
 - **Reference list sweep.** Papers cited by the papers already read, scanned in full text.
+- **Claims in progress.** A page that records each newly announced result about these hypotheses and grades the evidence behind it against six fixed questions. Data in `data/meta/claims.yaml`.
+- **Automated Lean checks.** A scheduled job rebuilds the pinned formalizations and re-reads their axiom reports.
 - **Seven Lean-verified entries.** Robin's and Lagarias's inequalities, Miller's test, the least quadratic non-residue bound, the Lindelöf hypothesis, Cramér's prime gap bound and Dudek's short-interval theorem: existing formalizations were built from source and checked here, and short deductions were written for this project. Details in `lean/README.md`.
 - **Journal references.** Published references and DOIs in place of "Preprint" where they could be confirmed.
 

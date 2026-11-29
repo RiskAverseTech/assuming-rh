@@ -1,0 +1,136 @@
+# Claims in progress: announced results about the Riemann Hypothesis and its
+# generalizations, with the evidence behind each. The claims page reads this
+# file. An entry's status never changes because of a row here; it changes
+# when the evidence reaches the level this project accepts, and by pull
+# request. Update last_reviewed whenever a row is checked again.
+last_reviewed: 2026-11-29
+ladder:
+  - key: lean_public
+    label: Lean source is public
+    explain: The formal statement and proof can be downloaded and read.
+  - key: built_here
+    label: Built from source for this project
+    explain: This project compiled it and read Lean's axiom report, instead of relying on the authors' report.
+  - key: standard_axioms
+    label: Rests only on Lean's three standard axioms
+    explain: No added axioms, no gaps marked sorry, and no computations accepted from compiled code without a kernel check.
+  - key: independent_statement
+    label: Proves a statement written by someone else
+    explain: The theorem matches a formal statement written independently of the proof, so the authors did not choose their own wording of what is proved.
+  - key: independent_checkers
+    label: Accepted by independent proof checkers
+    explain: Programs other than Lean's own kernel have replayed the proof and accepted it.
+  - key: human_review
+    label: Reviewed by mathematicians
+    explain: Specialists have read the argument, or a faithful account of it, and vouch for it.
+claims:
+  - id: alpoge-rh-grh-dirichlet
+    title: The Riemann Hypothesis, and GRH for Dirichlet L-functions
+    by: Levent Alpöge, with Claude
+    announced: 2026-11-20
+    url: https://github.com/leanprover-community/riemann-hypothesis
+    hypotheses: [RH, GRH-Dirichlet]
+    claim: >
+      Every non-trivial zero of the Riemann zeta function, and every zero in
+      the critical strip of every Dirichlet L-function, has real part one
+      half.
+    rests_on: Lean's three standard axioms and nothing else.
+    evidence:
+      lean_public: {value: "yes", note: "Published without a license."}
+      built_here: {value: "no", note: "The build needs far more disk and memory than this project has had."}
+      standard_axioms: {value: "yes", note: "As reported by the Lean community's checks."}
+      independent_statement: {value: "yes", note: "The Riemann Hypothesis is Mathlib's own statement. For Dirichlet L-functions a statement from the formal-conjectures project was used, checked on one volunteer build."}
+      independent_checkers: {value: "yes", note: "Several, for the Riemann Hypothesis. Fewer for the Dirichlet part."}
+      human_review: {value: "no", note: "Reconstructions in ordinary mathematics are in progress and unreviewed."}
+    effect: >
+      This is the proof every "unlocked" label on this site rests on. See the
+      proof status section of the method page.
+    affects_families: []
+  - id: abelian-fields-erh
+    title: The Riemann Hypothesis for the zeta function of every abelian number field
+    by: Two independent formalizations, by amrehan and by S. Enamakel with AI agents
+    announced: 2026-11
+    url: https://github.com/amrehan/grh-miller
+    hypotheses: [ERH-Dedekind]
+    claim: >
+      If GRH holds for Dirichlet L-functions, then for every number field
+      that is Galois over the rationals with abelian Galois group, every zero
+      of its Dedekind zeta function in the critical strip has real part one
+      half. This is a classical deduction; what is new is the Lean proof.
+    rests_on: >
+      The announced proof above, and parts of its library (for example the
+      Kronecker-Weber theorem, which Mathlib does not yet have at the
+      versions used).
+    evidence:
+      lean_public: {value: "partly", note: "Both are public, but one depends on a repository that could not be fetched without credentials on 25 November 2026."}
+      built_here: {value: "no", note: "Both need the full proof archive. The cyclotomic case was built here from a different formalization, with the three standard axioms."}
+      standard_axioms: {value: "unknown", note: "Reported by the authors. Not confirmed here."}
+      independent_statement: {value: "partly", note: "One uses the formal-conjectures definition of the Extended Riemann Hypothesis for a field."}
+      independent_checkers: {value: "no", note: ""}
+      human_review: {value: "no", note: "The mathematics is textbook material; the formalizations are unreviewed."}
+    effect: >
+      This site already treats the abelian case as covered, on the strength
+      of the classical argument: it is why some entries are marked partly
+      unlocked. A confirmed Lean proof would put a machine check under that
+      step.
+    affects_families: [single-field-zeta]
+  - id: axiom-erh-totally-real-cm
+    title: The Extended Riemann Hypothesis for totally real and CM fields
+    by: Axiom Math
+    announced: 2026-11-29
+    url: https://github.com/AxiomMath/erh-totally-real
+    hypotheses: [ERH-Dedekind, GRH-Hecke]
+    claim: >
+      The Dedekind zeta function of every totally real number field, and of
+      every CM field, has no zeros with real part greater than one half. The
+      same is claimed for L-functions of Dirichlet characters composed with
+      the norm, and for totally even or totally odd ray class characters of
+      a totally real field.
+    rests_on: >
+      Three published theorems that enter the Lean proof as axioms, and are
+      not proved there: Yuan and Zhang on the averaged Colmez conjecture
+      (Annals of Mathematics, 2018), Dasgupta and Kakde on the Brumer-Stark
+      conjecture (Annals of Mathematics, 2023), and Dasgupta, Kakde, Silliman
+      and Wang on the Brumer-Stark conjecture over the integers (arXiv
+      preprint 2310.16399). The repository also contains a rewriting of the
+      announced proof for Dirichlet L-functions.
+    evidence:
+      lean_public: {value: "yes", note: "Apache 2.0. Read at commit c578e9b1b80b."}
+      built_here: {value: "no", note: "Only the README, the axioms file and the main theorem file were read."}
+      standard_axioms: {value: "no", note: "By its own account, each theorem depends on three added axioms. Lean does not check that those axioms say what the cited papers prove."}
+      independent_statement: {value: "no", note: "The statements are the authors' own."}
+      independent_checkers: {value: "unknown", note: ""}
+      human_review: {value: "no", note: "Announced on the day this row was written. A preprint is described as forthcoming."}
+    effect: >
+      No entry changes status because of this claim. If it is confirmed, it
+      would settle the zeta function hypothesis for entries about a single
+      totally real or CM field, and possibly for some class group characters
+      of totally real fields. It would not reach Kummer fields, general Galois
+      extensions, or class group characters of imaginary quadratic fields,
+      which most waiting entries need. Which entries would move has not been
+      worked out one by one.
+    affects_families: [single-field-zeta, class-group-characters]
+  - id: axiom-dedekind-zero-free-region
+    title: A zero-free half-plane for every Dedekind zeta function
+    by: D. Cureton and J. Thorner, with proofs generated at Axiom Math
+    announced: 2026-11
+    url: https://github.com/AxiomMath/DedekindZetaZeroFree
+    hypotheses: [ERH-Dedekind]
+    claim: >
+      For every number field, the Dedekind zeta function has no zeros with
+      real part greater than 31/32, and the same for Hecke L-functions of
+      finite order.
+    rests_on: Lean's three standard axioms, by the repository's own account.
+    evidence:
+      lean_public: {value: "yes", note: "Only the README was read, at commit 15f9d0d31f23."}
+      built_here: {value: "no", note: ""}
+      standard_axioms: {value: "unknown", note: "Stated in the README. Not confirmed here."}
+      independent_statement: {value: "unknown", note: ""}
+      independent_checkers: {value: "unknown", note: ""}
+      human_review: {value: "unknown", note: "The README cites a preprint, which was not read."}
+    effect: >
+      No entry changes status. This is much weaker than the Riemann
+      Hypothesis for these functions, which is what waiting entries assume.
+      If confirmed it would give unconditional versions of some results with
+      weaker exponents, which this site does not track.
+    affects_families: []
