@@ -33,6 +33,30 @@ function loadWaitingMap() {
   return waitingMap;
 }
 
+export function loadClaims() {
+  const data = readYaml(path.join(ROOT, 'data', 'meta', 'claims.yaml'));
+  const keys = data.ladder.map((r) => r.key);
+  const codes = new Set(loadTaxonomy().map((h) => h.code));
+  const families = new Set(loadWaiting().map((w) => w.code));
+  const seen = new Set();
+  for (const c of data.claims) {
+    if (seen.has(c.id)) throw new Error(`claims.yaml: duplicate id ${c.id}`);
+    seen.add(c.id);
+    for (const f of ['id', 'title', 'by', 'announced', 'url', 'claim', 'rests_on', 'effect']) {
+      if (!c[f]) throw new Error(`claims.yaml: ${c.id} is missing ${f}`);
+    }
+    for (const k of keys) {
+      const v = c.evidence && c.evidence[k];
+      if (!v || !['yes', 'no', 'partly', 'unknown'].includes(v.value)) {
+        throw new Error(`claims.yaml: ${c.id} needs evidence.${k}.value of yes, no, partly or unknown`);
+      }
+    }
+    for (const h of c.hypotheses || []) if (!codes.has(h)) throw new Error(`claims.yaml: ${c.id} names unknown hypothesis ${h}`);
+    for (const w of c.affects_families || []) if (!families.has(w)) throw new Error(`claims.yaml: ${c.id} names unknown family ${w}`);
+  }
+  return data;
+}
+
 export function loadProofStatus() {
   return readYaml(path.join(ROOT, 'data', 'meta', 'proof-status.yaml'));
 }
