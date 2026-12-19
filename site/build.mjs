@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import katex from 'katex';
-import { ROOT, validateDir, loadTaxonomy, loadProofStatus, loadWaiting } from '../scripts/lib.mjs';
+import { ROOT, validateDir, loadTaxonomy, loadProofStatus, loadWaiting, loadClaims } from '../scripts/lib.mjs';
 import { problemPage } from './pages/problem.mjs';
 import { softwarePage } from './pages/software.mjs';
 
@@ -23,6 +23,7 @@ const taxonomy = loadTaxonomy();
 const hyp = Object.fromEntries(taxonomy.map((h) => [h.code, h]));
 const proof = loadProofStatus();
 const waiting = loadWaiting();
+const claims = loadClaims();
 const waitBy = Object.fromEntries(waiting.map((w) => [w.code, w]));
 entries.sort((a, b) => a.title.localeCompare(b.title));
 const byId = Object.fromEntries(entries.map((e) => [e.id, e]));
@@ -134,7 +135,7 @@ function banner() {
 </aside>`;
 }
 function page({ file, title, description, body, math = false }) {
-  const nav = [['index.html', 'Home'], ['problem.html', 'The problem'], ['browse.html', 'Browse'], ['waiting.html', 'Still waiting'], ['about.html', 'Method'], ['check.html', 'Help check'], ['data.html', 'Data']];
+  const nav = [['index.html', 'Home'], ['problem.html', 'The problem'], ['browse.html', 'Browse'], ['waiting.html', 'Still waiting'], ['claims.html', 'Claims'], ['about.html', 'Method'], ['check.html', 'Help check'], ['data.html', 'Data']];
   const root = file.includes('/') ? '../' : '';
   const fix = (html) => (root ? html.replace(/(href|src|action)="(?!https?:|#|mailto:|\.\.\/)([^"]+)"/g, `$1="${root}$2"`) : html);
   const html = `<!doctype html>
@@ -256,6 +257,7 @@ function buildHome() {
     <li><a href="browse.html">Browse all entries</a>, with filters for status, hypothesis, field and review state.</li>
     <li><a href="problem.html">Read about the problem</a>: the statement, what was tried before, and what the announced proof reports doing.</li>
     <li><a href="waiting.html">See what is still waiting</a>, grouped by what would have to be proved next.</li>
+    <li><a href="claims.html">Claims in progress</a>: results announced since the proof, and how much evidence stands behind each.</li>
     <li><a href="software.html">Software caveats</a>: whether "correct assuming GRH" in a computer algebra system can now be dropped.</li>
     <li><a href="connections.html">See which results carry the most others</a>.</li>
     <li><a href="about.html">Read the method</a>: the hypothesis taxonomy and how entries are classified.</li>
@@ -669,6 +671,41 @@ ${lists.map((l) => `<section aria-labelledby="g-${l.key}">
   });
 }
 
+function buildClaims() {
+  const EV = { yes: 'Yes', no: 'No', partly: 'Partly', unknown: 'Not known' };
+  const count = (codes) => entries.filter((e) => (e.waiting_on || []).some((w) => codes.includes(w))).length;
+  page({
+    file: 'claims.html',
+    title: 'Claims in progress',
+    description: 'Announced results about the Riemann Hypothesis and its generalizations, with the evidence behind each.',
+    body: `
+<h1>Claims in progress</h1>
+<p class="lede">Since the proof was announced, more results about the Riemann Hypothesis and its generalizations have been announced, most of them as Lean code. This page lists them and says how much evidence stands behind each.</p>
+<p>A row here changes nothing on the rest of the site. An entry moves only when the evidence for what it needs reaches the level described on the <a href="about.html">method page</a>. Last reviewed ${fmtDate(claims.last_reviewed)}. This page was compiled by an AI system from the linked sources and has not been reviewed by a person.</p>
+
+<h2 id="ladder">How the evidence is graded</h2>
+<p>Each claim is checked against the same six questions. They are separate questions, not steps: a claim can pass a later one and fail an earlier one.</p>
+<dl class="defs">
+  ${claims.ladder.map((r) => `<dt>${esc(r.label)}</dt><dd>${esc(r.explain)}</dd>`).join('\n  ')}
+</dl>
+
+${claims.claims.map((c) => `<section class="claim" aria-labelledby="c-${c.id}">
+  <h2 id="c-${c.id}">${esc(c.title)}</h2>
+  <p class="muted">${esc(c.by)}. Announced ${/^\d{4}-\d{2}-\d{2}$/.test(String(c.announced)) ? fmtDate(c.announced) : 'in November 2026'}. <a href="${esc(c.url)}" rel="noopener">Source</a>.</p>
+  <p><strong>What is claimed.</strong> ${esc(c.claim)}</p>
+  <p><strong>What it rests on.</strong> ${esc(c.rests_on)}</p>
+  <ul class="evidence">
+    ${claims.ladder.map((r) => { const v = c.evidence[r.key]; return `<li><span class="ev ev-${v.value}">${EV[v.value]}</span> <span class="ev-q">${esc(r.label)}.</span>${v.note ? ` <span class="muted">${esc(v.note)}</span>` : ''}</li>`; }).join('\n    ')}
+  </ul>
+  <p><strong>What it would mean here.</strong> ${esc(c.effect)}</p>
+  ${(c.affects_families || []).length ? `<p class="muted">Families of waiting entries it touches: ${c.affects_families.map((w) => `<a href="waiting.html#${w}">${esc(waitBy[w].name)}</a>`).join('; ')}. ${count(c.affects_families)} entries are waiting on at least one of these. That is the pool to examine, not the number that would move.</p>` : ''}
+</section>`).join('\n')}
+
+<h2 id="add">Something missing?</h2>
+<p>If a result about one of these hypotheses has been announced and is not here, <a href="${esc(cfg.repo_url)}/issues/new/choose" rel="noopener">open an issue</a> with a link to the source.</p>
+`,
+  });
+}
 function buildData() {
   const dataDir = path.join(OUT, 'data');
   fs.mkdirSync(dataDir, { recursive: true });
@@ -753,5 +790,6 @@ buildWaiting();
 buildAbout();
 buildData();
 buildCheck();
+buildClaims();
 buildConnections();
 console.log(`Built ${entries.length} entry pages into dist/`);
