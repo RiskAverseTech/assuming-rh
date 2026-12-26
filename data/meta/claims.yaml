@@ -3,7 +3,7 @@
 # file. An entry's status never changes because of a row here; it changes
 # when the evidence reaches the level this project accepts, and by pull
 # request. Update last_reviewed whenever a row is checked again.
-last_reviewed: 2026-11-29
+last_reviewed: 2026-12-26
 ladder:
   - key: lean_public
     label: Lean source is public
@@ -134,3 +134,44 @@ claims:
       If confirmed it would give unconditional versions of some results with
       weaker exponents, which this site does not track.
     affects_families: []
+  - id: openai-erh-dedekind-hecke-artin
+    title: The Riemann Hypothesis for Dedekind zeta, Hecke and Artin L-functions
+    by: OpenAI, produced by an unnamed internal model
+    announced: 2026-12-12
+    url: https://github.com/openai/math
+    hypotheses: [RH, GRH-Dirichlet, ERH-Dedekind, GRH-Hecke, GRH-Artin]
+    claim: >
+      For every number field, every zero of its Dedekind zeta function with
+      real part between 0 and 1 has real part one half. The release also
+      claims the Riemann Hypothesis itself, the same for L-functions of
+      primitive Dirichlet characters, for Hecke L-functions of finite order
+      over any number field, and for Artin L-functions of representations of
+      finite Galois groups, where zeros and poles in the strip are both put
+      on the line. The Hecke and Artin statements are phrased as the existence
+      of a continuation with the right Euler factors, and allow any finite
+      set of Euler factors to be left out. Hecke characters of infinite order
+      are not covered.
+    rests_on: >
+      Lean's three standard axioms, according to the checking configuration
+      in the repository. The release notes connect the method to the same
+      authors' earlier manuscripts on the Euclidean geometry of tensors. This
+      project has read neither those nor the paper for this result.
+    evidence:
+      lean_public: {value: "yes", note: "Apache 2.0. Read at commit 25d68c071b48 of 19 December 2026. Only the release notes, the two statement files and the catalogue were read. The proof directory holds 631 Lean files."}
+      built_here: {value: "no", note: "It needs Lean 4.34.1 and is part of a single library of about 235,000 files."}
+      standard_axioms: {value: "unknown", note: "The checking configuration permits only the three standard axioms. A text search of the proof directory found no added axiom, no sorry and no native_decide. That search does not cover the files it imports from elsewhere in the library, and it is not a build."}
+      independent_statement: {value: "partly", note: "The Riemann Hypothesis statement is Mathlib's own. The Dirichlet and Dedekind statements are marked as modified from the Formal Conjectures project; the changes were not compared with the original, and the Dirichlet one was not matched against the certified statement used elsewhere on this site. The Hecke and Artin statements are the authors' own."}
+      independent_checkers: {value: "unknown", note: "Configuration files for Comparator are provided, with the second checker (nanoda) switched off. The repository does not record a run."}
+      human_review: {value: "no", note: "The repository describes its manuscripts as raw research data and says some results could have issues."}
+    effect: >
+      No entry changes status because of this claim. If it is confirmed it
+      would be the largest change to this catalogue since it began: of the
+      359 entries still waiting, 226 wait only on families this claim names
+      (Kummer fields, Galois extensions, a single field's zeta function,
+      class group characters, power residue characters). That count is an
+      upper limit. Each entry would still have to be checked against the
+      exact statements proved, for example where a proof needs Hecke
+      characters of infinite order or an explicit constant. Entries that
+      wait on modular forms, higher automorphic L-functions or an extra
+      assumption are not reached.
+    affects_families: [kummer-fields, galois-extensions, single-field-zeta, class-group-characters, power-residue-characters]
