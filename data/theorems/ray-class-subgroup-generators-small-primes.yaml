@@ -31,17 +31,23 @@ sources:
     hypothesis_location: Theorem 1.2 (ERH recalled in Section 2; the case K = Q is Theorem 1.3)
     role: conditional-proof
 review:
-  state: ai-classified
-  checked_by: null
-  checked_on: null
-  confidence: medium
+  state: human-checked
+  checked_by: "Luis Rodolfo Najera Ramirez (ORCID 0009-0008-7239-9969)"
+  checked_on: 2026-12-26
+  confidence: high
   open_questions:
     - >-
-      The entry states Theorem 1.2 with the auxiliary ideal h taken trivial; the paper allows an extra ideal h that the generating primes must avoid, with m0 replaced by h m0 in the bound.
+      Primary source read: arXiv 1807.01561 (Wesolowski, ANTS XIII, Open Book Series 2 (2019)
+      461-478). The hypothesis is stated as "The ERH implies that all Hecke L-functions are zero-free
+      in the half-plane Re(s) > 1/2".
     - >-
-      The claim that the K = Q case (Theorem 1.3) needs only the Riemann zeta function and Dirichlet L-functions is this project's reading of how Theorem 1.3 is derived from Theorem 1.1; Section 4.2 applies Theorem 1.2 to K = Q with modulus m times the real place, and for H the full group cites Theorem 3 of Bach's 1990 paper, whose hypothesis was not checked here.
+      The family depends on the base field, and the entry currently does not separate the two
+      theorems. Theorem 1.3 with K = Q concerns ray class characters of Q, which are Dirichlet and
+      therefore covered. Theorem 1.2 for general K concerns Hecke characters of finite order and is
+      not covered. We suggest the entry record both, or that the K = Q case be split out.
     - >-
-      If the project prefers to reserve partial for hypotheses marked partially covered, this entry should be still-conditional with the K = Q case as a separate unlocked entry.
+      The catalogue notes that the K = Q derivation cites Bach's Theorem 3, whose hypothesis was not
+      checked there. We did not check it either; the pointer is left as it stands.
 lean:
   proved: false
   path: null
