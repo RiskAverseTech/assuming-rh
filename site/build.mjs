@@ -384,6 +384,7 @@ function buildEntry(e) {
       <dt>Review state</dt><dd>${reviewBadge(e)} ${REVIEW[r.state].long}</dd>
       <dt>Confidence</dt><dd>${r.confidence}</dd>
       ${r.checked_by ? `<dt>Checked by</dt><dd>${esc(r.checked_by)} on ${fmtDate(r.checked_on)}</dd>` : ''}
+      ${(r.source_readings || []).map((s) => `<dt>Primary source read by</dt><dd>${esc(s.by)} on ${fmtDate(s.on)}. Version read: ${rich(s.source)}.${s.note ? ` ${rich(s.note)}` : ''}</dd>`).join('')}
       <dt>Lean</dt><dd>${e.lean.proved ? `Formalized: <span class="wrap-any">${rich(e.lean.path)}</span>` : 'Not formalized yet.'}</dd>
       <dt>Added</dt><dd>${fmtDate(e.added)}</dd>
     </dl>
@@ -754,6 +755,7 @@ function buildData() {
   <dt><code>status_note</code></dt><dd>Why, in a sentence or two. Required for partial and proved-otherwise entries.</dd>
   <dt><code>review.state</code></dt><dd><code>ai-classified</code>, <code>human-checked</code> or <code>lean-verified</code>.</dd>
   <dt><code>review.open_questions</code></dt><dd>Known doubts about the entry.</dd>
+  <dt><code>review.source_readings</code></dt><dd>Optional. People who read the primary source and confirmed the hypothesis, with the date and the version read. It does not change <code>review.state</code>, so a Lean-verified entry can also record a human reading.</dd>
   <dt><code>sources[].hypothesis_location</code></dt><dd>Where in the paper the hypothesis is invoked, when known.</dd>
 </dl>`,
   });
