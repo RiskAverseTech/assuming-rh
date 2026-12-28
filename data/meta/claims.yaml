@@ -96,7 +96,7 @@ claims:
       announced proof for Dirichlet L-functions.
     evidence:
       lean_public: {value: "yes", note: "Apache 2.0. Read at commit c578e9b1b80b."}
-      built_here: {value: "no", note: "Only the README, the axioms file and the main theorem file were read."}
+      built_here: {value: "partly", note: "On 19 December 2026 the rewriting of the Dirichlet proof was built here (theorem grh, 31,289 build steps). Lean reports only its three standard axioms for it, so it does not use the three added ones, and its statement is the certified Dirichlet statement word for word. The theorems for totally real and CM fields were not built. The build needed the Linux limit vm.max_map_count raised above its default."}
       standard_axioms: {value: "no", note: "By its own account, each theorem depends on three added axioms. Lean does not check that those axioms say what the cited papers prove."}
       independent_statement: {value: "no", note: "The statements are the authors' own."}
       independent_checkers: {value: "unknown", note: ""}
@@ -123,8 +123,8 @@ claims:
     rests_on: Lean's three standard axioms, by the repository's own account.
     evidence:
       lean_public: {value: "yes", note: "Only the README was read, at commit 15f9d0d31f23."}
-      built_here: {value: "no", note: ""}
-      standard_axioms: {value: "unknown", note: "Stated in the README. Not confirmed here."}
+      built_here: {value: "partly", note: "Built here on 19 December 2026 at commit 15f9d0d31f23, as a dependency of the Axiom Math repository above. Only the theorem for Hecke L-functions of ray class characters (heckeL_ne_zero) was checked."}
+      standard_axioms: {value: "yes", note: "Lean reports propext, Classical.choice and Quot.sound for heckeL_ne_zero. Whether its definitions say what the paper means was not reviewed."}
       independent_statement: {value: "unknown", note: ""}
       independent_checkers: {value: "unknown", note: ""}
       human_review: {value: "unknown", note: "The README cites a preprint, which was not read."}
