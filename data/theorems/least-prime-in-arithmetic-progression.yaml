@@ -42,13 +42,12 @@ review:
   confidence: high
   open_questions:
     - >-
-      Primary source read: arXiv 1309.3595v3 (Lamzouri, Li and Soundararajan, Math. Comp. 84 (2015)
-      2391-2412). The hypothesis is stated there as "we assume the truth of the Generalized Riemann
-      Hypothesis" for L(s, chi) with chi primitive mod q, which is the Dirichlet family; coverage is
-      therefore complete under the certified 2026 archive.
+      Corollary 1.2 was read in the arXiv version, which already includes the correction. The published corrigendum itself was not read.
     - >-
-      The 2017 corrigendum (Math. Comp. 86, 2551-2554) is reported not to affect Corollary 1.2, but
-      that report is secondary: the corrigendum itself was not read.
+      Primary source read: arXiv 1309.3595 (Lamzouri, Li and Soundararajan, Math. Comp. 84 (2015)
+      2391-2412). The paper states, in Section 2 (p. 5 of the arXiv version): "throughout the paper we
+      assume the truth of the GRH", for L(s, chi) with chi primitive mod q, which is the Dirichlet
+      family.
 lean:
   proved: false
   path: null

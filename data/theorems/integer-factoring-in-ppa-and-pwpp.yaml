@@ -36,14 +36,12 @@ review:
   confidence: high
   open_questions:
     - >-
-      Primary source read: arXiv 1207.5220 (Jerabek, J. Comput. System Sci. 82 (2016) 380-394). The
-      author names the exact special case he needs: "Let GRH_q denote the special case of GRH for
-      quadratic characters", and "Both reductions can be derandomized under the assumption of the
-      generalized Riemann hypothesis".
+      The year given is that of the arXiv version read (v3, 2015); the paper was first posted in 2012 and a journal reference is not printed in the text.
     - >-
-      Because the hypothesis is for quadratic characters, it is the Dirichlet family and the 2026
-      certified archive covers it. This is the clearest row in our audit of an author stating the
-      narrow hypothesis rather than the broad name.
+      Primary source read: arXiv 1207.5220 (Jerabek, J. Comput. System Sci. 82 (2016) 380-394). The
+      author states: "Let GRH_q denote the special case of GRH for quadratic characters", and "Both
+      reductions can be derandomized under the assumption of the generalized Riemann hypothesis".
+      Quadratic characters are Dirichlet characters.
 lean:
   proved: false
   path: null

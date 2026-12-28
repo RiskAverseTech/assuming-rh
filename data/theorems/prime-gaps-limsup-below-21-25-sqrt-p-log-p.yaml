@@ -35,14 +35,14 @@ review:
   confidence: high
   open_questions:
     - >-
-      Primary source read through ar5iv: arXiv 1708.04122 (Carneiro, Milinovich and Soundararajan,
-      Comment. Math. Helv. 94 (2019) 533-568). Theorem 5 reads "Assume the Riemann hypothesis. Then,
-      for x >= 4, there is always a prime number in the interval [x, x + (22/25) sqrt(x) log x]".
+      The explicit bound with 22/25 (Theorem 5 of this paper) is already
+      quoted inside the entry dudek-primes-short-intervals, which lists this
+      paper as a refinement source without its arXiv link. A reviewer may
+      prefer to merge this asymptotic statement into that entry.
     - >-
-      The hypothesis is the Riemann hypothesis for the zeta function alone, so the 2026 certified
-      archive covers it. The proof reduces to x >= 4 * 10^18 by appealing to the numerical
-      verification of gaps below (log p)^2 up to that height, which is a computation and not part of
-      the conditional argument.
+      Primary source read through ar5iv: arXiv 1708.04122 (Carneiro, Milinovich and Soundararajan,
+      Comment. Math. Helv. 94 (2019) 533-568). Corollary 4 begins: "Assume the Riemann hypothesis."
+      The hypothesis is the Riemann hypothesis for the zeta function alone.
 lean:
   proved: false
   path: null

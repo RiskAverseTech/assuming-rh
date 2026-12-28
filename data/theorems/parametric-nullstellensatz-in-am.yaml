@@ -31,18 +31,13 @@ sources:
     hypothesis_location: "Theorem 1 (proved in Section 3.4), through Koiran's AM protocol for the Hilbert Nullstellensatz"
     role: conditional-proof
 review:
-  state: human-checked
-  checked_by: "Luis Rodolfo Najera Ramirez (ORCID 0009-0008-7239-9969)"
-  checked_on: 2026-12-26
+  state: ai-classified
+  checked_by: null
+  checked_on: null
   confidence: medium
   open_questions:
     - >-
-      The AM statement is attributed to the revised DIMACS technical report (TR 96-27), which was not
-      read. What was read is the journal version, which states RP^NP. The distinction is recorded
-      rather than resolved.
-    - >-
-      The hypothesis used is the effective prime ideal theorem for the Dedekind zeta function of K =
-      Q[X]/(f), not the full effective Chebotarev theorem; the paper says so explicitly.
+      The paper does not say which L-functions its GRH covers. ERH-Dedekind is taken from the classification of Koiran's theorem in the existing entry nullstellensatz-polynomial-hierarchy, on which this result depends entirely.
 lean:
   proved: false
   path: null
