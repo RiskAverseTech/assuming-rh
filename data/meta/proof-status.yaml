@@ -11,11 +11,11 @@ summary: >
   statement certifying that both the statement and the proof of the Riemann
   Hypothesis are correct. No account of the argument that mathematicians can
   read has been reviewed.
-last_updated: 2026-11-25
+last_updated: 2026-12-27
 claims:
   - The Riemann Hypothesis, stated with Mathlib's own definition.
   - GRH for every Dirichlet L-function, for all characters and separately for primitive characters.
-  - Nothing is claimed for Dedekind zeta functions, Hecke, Artin or automorphic L-functions.
+  - This proof claims nothing for Dedekind zeta functions, Hecke, Artin or automorphic L-functions. Since it appeared, other groups have announced results for some of those. They are listed on the Claims page with the evidence behind each, and none of them changes an entry here.
 caveats:
   - >
     The joint statement certifies the Riemann Hypothesis itself: the
