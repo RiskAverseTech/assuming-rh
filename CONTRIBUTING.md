@@ -64,6 +64,20 @@ Such entries are labeled "Author-submitted, unrefereed", are left out of the hea
 
 Do not move an entry to `human-checked` on the strength of a survey, an abstract or an AI summary.
 
+A Lean check and a human reading are different facts. If an entry is already `lean-verified` and you have read its primary source, leave the state alone and add yourself under `review.source_readings`:
+
+```yaml
+review:
+  state: lean-verified
+  source_readings:
+    - by: Your Name
+      on: 2026-12-27
+      source: "arXiv 1234.56789v2, Theorem 1.1"
+      note: "The hypothesis is stated for primitive Dirichlet characters."
+```
+
+The same rule applies: only for a primary source you read yourself.
+
 ## Updating the proof status
 
 Edit `data/meta/proof-status.yaml`, cite a source for the change, and update `last_updated`.

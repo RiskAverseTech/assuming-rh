@@ -195,6 +195,38 @@
           "items": {
             "type": "string"
           }
+        },
+        "source_readings": {
+          "description": "Optional. People who read the primary source and confirmed the hypothesis, recorded without changing review.state. Meant for lean-verified entries, where the Lean check and a human reading are separate facts.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "by",
+              "on",
+              "source"
+            ],
+            "properties": {
+              "by": {
+                "type": "string",
+                "minLength": 1
+              },
+              "on": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Which version was read, for example an arXiv identifier with version, or journal pages."
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     },

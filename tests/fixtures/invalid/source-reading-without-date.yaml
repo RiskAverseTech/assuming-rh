@@ -1,0 +1,18 @@
+# expect: required property 'on'
+id: source-reading-without-date
+title: Correctly conditional fixture
+field: analytic-number-theory
+statement_plain: A fixture that is classified consistently and must pass.
+statement_formal: null
+hypotheses_required: [GRH-Dirichlet, ERH-Dedekind]
+status: still-conditional
+waiting_on: [kummer-fields]
+status_note: null
+sources:
+  - authors: C. Hooley
+    title: On Artin's conjecture
+    year: 1967
+review: { state: ai-classified, checked_by: null, checked_on: null, confidence: low, open_questions: [], source_readings: [{ by: A. Reader, source: "arXiv 0000.00000v1, Theorem 1" }] }
+lean: { proved: false, path: null }
+tags: [fixture]
+added: 2026-11-21
