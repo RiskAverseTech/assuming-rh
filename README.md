@@ -35,7 +35,7 @@ An open dataset and a static website that answer that question, one theorem at a
 **Everything here is provisional.**
 
 1. **The formal proof is verified. The argument is not yet understood.** On 20 November 2026 Levent Alpöge released a Lean 4 formalization of a proof of the Riemann Hypothesis (RH) and of the Generalized Riemann Hypothesis for Dirichlet L-functions. On 21 November the Lean and Mathlib communities issued a joint statement, endorsed by the Lean FRO and the Mathlib Initiative, certifying that the statement and the proof of RH are correct. That statement does not mention the Dirichlet part, which the same tools were reported to accept in the public discussion. No human-readable account of the argument has been reviewed. Every "unlocked" label rests on that proof. The current status, its sources and the date it was last updated are in [`data/meta/proof-status.yaml`](data/meta/proof-status.yaml), and the site shows them in a banner on every page.
-2. **Every entry carries a review state.** `ai-classified` means an AI system drafted the entry and no human expert has checked it. `human-checked` means a named person checked it against the primary source. `lean-verified` means the implication is formalized in Lean. At the moment every entry is `ai-classified`. Treat them as drafts.
+2. **Every entry carries a review state.** `ai-classified` means an AI system drafted the entry and no human expert has checked it. `human-checked` means a named person checked it against the primary source. `lean-verified` means the implication is formalized in Lean. At the moment no entry is `human-checked`. A few are `lean-verified`, which is a machine check of the logic and not a review by a person; the rest are `ai-classified`. The home page shows the current counts. Treat every entry as a draft.
 3. **Corrections are wanted.** Every entry page links to a prefilled "suggest a correction" issue. See [CONTRIBUTING.md](CONTRIBUTING.md).
 4. **Sources are cited on every entry**, with the place in the paper where the hypothesis is invoked when that is known. Where it is not yet recorded, the entry says so.
 
@@ -97,7 +97,7 @@ scripts/validate.mjs         schema plus cross-field checks
 scripts/test-validate.mjs    checks that the validator rejects bad fixtures
 scripts/check-copy.mjs       house-style check
 site/                        static site generator
-lean/                        reserved for Lean corollaries
+lean/                        Lean check files, short deductions, and recipes for the scheduled checks
 tests/fixtures/              deliberately wrong and right sample entries
 ```
 

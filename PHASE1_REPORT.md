@@ -1,5 +1,7 @@
 # Phase 1 report
 
+> Historical record. This report describes the project as it stood on 21 November 2026, before anything was published. The repository and site have been public since then; see `README.md` and `ROADMAP.md` for the current state.
+
 Date: 21 November 2026. Everything is local. Nothing has been pushed, published or deployed.
 
 ## What was built
