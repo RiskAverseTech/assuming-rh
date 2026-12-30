@@ -23,13 +23,20 @@ sources:
     hypothesis_location: "Theorem 9 in Section 5, which rests on the effective Chebotarev theorem of Lagarias and Odlyzko. The main result is Theorem 2."
     role: conditional-proof
 review:
-  state: ai-classified
-  checked_by: null
-  checked_on: null
+  state: human-checked
+  checked_by: "Luis Rodolfo Najera Ramirez (ORCID 0009-0008-7239-9969)"
+  checked_on: 2026-12-26
   confidence: medium
   open_questions:
     - >-
       The journal version was read. It proves membership in RP^NP. The stronger AM statement is attributed by Kuperberg to the DIMACS technical report version, which was not read.
+    - >-
+      Primary source read: the journal version, J. Complexity 12 (1996) 273-286. On p. 282, after
+      Theorem 9: "This result relies on GRH through an effective version of the Chebotarev density
+      theorem (Lagarias and Odlyzko, 1977) (in fact, only the effective prime ideal theorem is used)."
+    - >-
+      The number fields are K = Q[X]/(f), not abelian in general, so the family is Dedekind and not
+      Dirichlet; the status still-conditional stands.
 lean:
   proved: false
   path: null

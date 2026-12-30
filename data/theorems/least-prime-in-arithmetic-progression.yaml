@@ -36,13 +36,18 @@ sources:
     hypothesis_location: "Corollary 3.4 and Theorem 5.3"
     role: conditional-proof
 review:
-  state: ai-classified
-  checked_by: null
-  checked_on: null
+  state: human-checked
+  checked_by: "Luis Rodolfo Najera Ramirez (ORCID 0009-0008-7239-9969)"
+  checked_on: 2026-12-26
   confidence: high
   open_questions:
     - >-
       Corollary 1.2 was read in the arXiv version, which already includes the correction. The published corrigendum itself was not read.
+    - >-
+      Primary source read: arXiv 1309.3595 (Lamzouri, Li and Soundararajan, Math. Comp. 84 (2015)
+      2391-2412). The paper states, in Section 2 (p. 5 of the arXiv version): "throughout the paper we
+      assume the truth of the GRH", for L(s, chi) with chi primitive mod q, which is the Dirichlet
+      family.
 lean:
   proved: false
   path: null

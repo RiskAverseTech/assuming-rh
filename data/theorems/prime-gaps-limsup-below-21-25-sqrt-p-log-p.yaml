@@ -29,9 +29,9 @@ sources:
     hypothesis_location: Theorem 3 and Corollary 4
     role: conditional-proof
 review:
-  state: ai-classified
-  checked_by: null
-  checked_on: null
+  state: human-checked
+  checked_by: "Luis Rodolfo Najera Ramirez (ORCID 0009-0008-7239-9969)"
+  checked_on: 2026-12-26
   confidence: high
   open_questions:
     - >-
@@ -39,6 +39,10 @@ review:
       quoted inside the entry dudek-primes-short-intervals, which lists this
       paper as a refinement source without its arXiv link. A reviewer may
       prefer to merge this asymptotic statement into that entry.
+    - >-
+      Primary source read through ar5iv: arXiv 1708.04122 (Carneiro, Milinovich and Soundararajan,
+      Comment. Math. Helv. 94 (2019) 533-568). Corollary 4 begins: "Assume the Riemann hypothesis."
+      The hypothesis is the Riemann hypothesis for the zeta function alone.
 lean:
   proved: false
   path: null
