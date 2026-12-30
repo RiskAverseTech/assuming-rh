@@ -3,7 +3,7 @@
 # file. An entry's status never changes because of a row here; it changes
 # when the evidence reaches the level this project accepts, and by pull
 # request. Update last_reviewed whenever a row is checked again.
-last_reviewed: 2026-12-26
+last_reviewed: 2026-12-30
 ladder:
   - key: lean_public
     label: Lean source is public
@@ -175,3 +175,40 @@ claims:
       wait on modular forms, higher automorphic L-functions or an extra
       assumption are not reached.
     affects_families: [kummer-fields, galois-extensions, single-field-zeta, class-group-characters, power-residue-characters]
+  - id: anonymous-gln-langlands-grand-riemann
+    title: Langlands reciprocity for GL(n) and a Riemann Hypothesis for automorphic L-functions
+    by: Anonymous
+    announced: 2026-12-29
+    url: https://github.com/constantterm/gln
+    hypotheses: [GRH-automorphic, GRH-Artin]
+    claim: >
+      An anonymous repository of Lean code with 29 named results. Among them:
+      a correspondence in both directions between Galois representations and
+      automorphic forms for GL(n) over number fields, the Ramanujan and
+      Selberg conjectures, the strong Artin conjecture, and a Riemann
+      Hypothesis for L-functions built from cusp forms on GL(n), including
+      products of several forms. That last statement is phrased as the
+      existence of a function with the right Euler product, with a finite
+      set of Euler factors left out, whose zeros with positive real part
+      all have real part one half. The same repository also names the abc
+      conjecture and other results outside this catalogue.
+    rests_on: >
+      Not established. The repository's configuration names the theorems to
+      be checked against its own statement file. This project has not read
+      the proofs or any written account of the method, and knows of none.
+    evidence:
+      lean_public: {value: "yes", note: "Apache 2.0. Read at commit 9924a353b78b of 29 December 2026: the README, the checking configuration and parts of the statement file. The repository holds about 129,500 files."}
+      built_here: {value: "no", note: "It needs Lean 4.34.1."}
+      standard_axioms: {value: "unknown", note: "Not checked here."}
+      independent_statement: {value: "no", note: "Every statement is the authors' own. The statement file is about 37,800 lines and defines its own versions of the objects involved, such as cusp forms and Galois groups, instead of using an existing library's. Whether those definitions mean what their names say is the main open question, and the alphaXiv index of the repository says so itself."}
+      independent_checkers: {value: "partly", note: "According to the alphaXiv index, a verification page kept by Andrew Sutherland listed eight checks on 29 December 2026: five passed, one was still running, and two gave no verdict because the proof was too large for the checker. This project has not seen that page. Those checks compare the proofs with the repository's own statements."}
+      human_review: {value: "no", note: "The author is anonymous and no paper is given. An index of the 29 results was posted on alphaXiv on 29 December 2026 and states that it does not certify that the formal statements match the classical conjectures."}
+    effect: >
+      No entry changes status because of this claim. It is the first
+      announced result aimed at the two families nothing else on this page
+      reaches: of the 359 entries still waiting, 73 wait only on L-functions
+      of modular forms or higher automorphic L-functions. That count is an
+      upper limit. An entry could only move after someone has shown that
+      the repository's definitions agree with the standard ones, and then
+      checked the entry against the exact statement proved.
+    affects_families: [modular-form-l-functions, higher-automorphic]

@@ -38,9 +38,7 @@ review:
     - >-
       The entry states Theorem 1.2 with the auxiliary ideal h taken trivial; the paper allows an extra ideal h that the generating primes must avoid, with m0 replaced by h m0 in the bound.
     - >-
-      The claim that the K = Q case (Theorem 1.3) needs only the Riemann zeta function and Dirichlet L-functions is this project's reading of how Theorem 1.3 is derived from Theorem 1.1; Section 4.2 applies Theorem 1.2 to K = Q with modulus m times the real place, and for H the full group cites Theorem 3 of Bach's 1990 paper, whose hypothesis was not checked here.
-    - >-
-      If the project prefers to reserve partial for hypotheses marked partially covered, this entry should be still-conditional with the K = Q case as a separate unlocked entry.
+      The K = Q case (Theorem 1.3) now has its own entry, subgroups-of-units-mod-m-generated-by-small-primes, which carries the open questions about that case.
     - >-
       Primary source read: arXiv 1807.01561 (Wesolowski, ANTS XIII, Open Book Series 2 (2019)
       461-478). The hypothesis is stated as "The ERH implies that all Hecke L-functions are zero-free
